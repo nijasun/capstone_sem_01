@@ -1,0 +1,445 @@
+/* Reset & Base Layout */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Background Image */
+  background-image: url('https://www.faulhaber.com/fileadmin/_processed_/8/e/csm_faulhaber-medical-header_8f13ea4548.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Separator lines */
+hr {
+  border: 0;
+  height: 1px;
+  background: rgba(168, 85, 247, 0.25);
+}
+
+/* Header Panel - Glass Background */
+header {
+  text-align: center;
+  padding: 16px 0;
+  background: rgba(15, 10, 25, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+}
+
+/* Diamond Facet Metallic Text */
+header h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  display: inline-block;
+
+  /* Multi-tone diamond sheen directly inside the letters */
+  background: linear-gradient(135deg,
+      #ffffff 0%,
+      #f3e8ff 20%,
+      #c084fc 45%,
+      #ffffff 60%,
+      #a855f7 80%,
+      #e9d5ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  /* Sharp dark contrast under letters (no back-light blur) */
+  filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.9));
+}
+
+/* Sidebar Panel */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 75px;
+  bottom: 70px;
+  width: 230px;
+  background: rgba(15, 10, 25, 0.88);
+  backdrop-filter: blur(10px);
+  border-right: 1px solid rgba(168, 85, 247, 0.2);
+  padding: 24px 16px;
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.4);
+  z-index: 5;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Crystalline Diamond Link Text */
+.sidebar nav a {
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  display: block;
+
+  background: linear-gradient(135deg, #ffffff 0%, #e9d5ff 40%, #c084fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.8));
+  transition: all 0.25s ease-in-out;
+}
+
+/* Sidebar Hover - Reddish Yellow Flame / Amber Glow */
+.sidebar nav a:hover {
+  background: linear-gradient(135deg, #ff4500, #ffb700);
+  -webkit-background-clip: border-box;
+  -webkit-text-fill-color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  box-shadow:
+    0 0 12px rgba(255, 120, 0, 0.5),
+    0 4px 10px rgba(255, 69, 0, 0.3);
+  transform: translateX(4px);
+}
+
+/* Footer Panel */
+footer.footer-links {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  padding: 12px 0;
+  background: rgba(15, 10, 25, 0.90);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(168, 85, 247, 0.2);
+  box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Target inner div containing links in footer */
+.footer-links div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+
+  background: linear-gradient(135deg, #ffffff 0%, #c084fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.7));
+  transition: all 0.2s ease;
+}
+
+.footer-links a:hover {
+  background: linear-gradient(135deg, #ffffff 0%, #ffb700 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+footer p {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+
+  background: linear-gradient(135deg, #f3e8ff 0%, #d8b4fe 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.7));
+}
+
+/* Main Content Area */
+main {
+  margin-left: 230px;
+  padding: 30px;
+  min-height: calc(100vh - 145px);
+  color: white;
+}
+
+/* Individual Page / Content Block */
+main>div {
+  background: rgba(15, 10, 25, 0.75);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  border-radius: 12px;
+  padding: 30px;
+  min-height: 300px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+main h2 {
+  margin-bottom: 15px;
+  color: #e9d5ff;
+}
+
+main p {
+  color: #f3e8ff;
+  font-size: 16px;
+}
+
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.card {
+  background: rgba(30, 20, 45, 0.8);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+}
+
+.card h3 {
+  color: #d8b4fe;
+  margin-bottom: 12px;
+}
+
+.card p {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+
+/* Profile */
+
+.info-box,
+.appointment-card,
+.record-card,
+.prescription-card {
+  background: rgba(30, 20, 45, 0.8);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.info-box p,
+.appointment-card p,
+.record-card p,
+.prescription-card p {
+  margin-bottom: 10px;
+}
+
+
+/* Buttons */
+
+.action-button {
+  margin-top: 20px;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #a855f7, #7e22ce);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.action-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(168, 85, 247, 0.4);
+}
+
+
+/* Settings */
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.settings-list label {
+  font-size: 16px;
+  color: #f3e8ff;
+}
+
+.settings-list input {
+  margin-right: 10px;
+}
+
+
+/* AI Assistant */
+
+.assistant-description {
+  max-width: 900px;
+  line-height: 1.7;
+  margin-top: 20px;
+  color: #e9d5ff;
+}
+
+.assistant-box {
+  margin-top: 30px;
+  background: rgba(30, 20, 45, 0.8);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  border-radius: 10px;
+  padding: 25px;
+  max-width: 800px;
+}
+
+.assistant-box h3 {
+  margin-bottom: 15px;
+  color: #d8b4fe;
+}
+
+.assistant-box textarea {
+  width: 100%;
+  resize: vertical;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  background: rgba(15, 10, 25, 0.8);
+  color: white;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.assistant-box textarea:focus {
+  border-color: #a855f7;
+}
+
+/* ---------- Added for login, forms and chat (matches existing theme) ---------- */
+
+.auth-wrap {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  color: white;
+  padding: 20px;
+}
+
+.auth-box {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: white;
+}
+
+.auth-box input,
+.crud-form input,
+.crud-form select {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  background: rgba(15, 10, 25, 0.8);
+  color: white;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.auth-box input:focus,
+.crud-form input:focus,
+.crud-form select:focus {
+  border-color: #a855f7;
+}
+
+.crud-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 500px;
+  color: white;
+}
+
+.crud-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.action-button.small {
+  margin-top: 8px;
+  margin-right: 8px;
+  padding: 7px 14px;
+  font-size: 14px;
+}
+
+.action-button.danger {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  margin-left: 0;
+}
+
+.action-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-text {
+  color: #fca5a5;
+  margin-top: 10px;
+}
+
+.switch-link {
+  color: #d8b4fe;
+  cursor: pointer;
+  text-align: center;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  justify-content: center;
+}
+
+.chat-item {
+  max-width: 800px;
+}
+
+.chat-answer {
+  white-space: pre-wrap;
+}
+
+/* ---------- Added for roles (doctor / admin) ---------- */
+
+.auth-box select,
+.role-select {
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  background: rgba(15, 10, 25, 0.8);
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  margin: 8px 8px 0 0;
+}
+
+.hint-text {
+  font-size: 13px;
+  color: #d8b4fe;
+  margin: 0;
+}
